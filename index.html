@@ -2365,6 +2365,430 @@
         padding: 3rem 1rem
       }
     }
+
+    /* ══════════════════════
+   AI ASSISTANT
+══════════════════════ */
+    .ai-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .72rem 1.1rem;
+      border: 1.5px solid rgba(255, 255, 255, .9);
+      border-radius: 40px;
+      background: linear-gradient(135deg, var(--violet), var(--orange));
+      color: var(--white);
+      font-family: var(--jak);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+      cursor: none;
+      box-shadow: var(--clay-md);
+      transition: transform .25s cubic-bezier(.16, 1, .3, 1), box-shadow .25s;
+    }
+
+    .ai-fab:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--clay-lg)
+    }
+
+    .ai-fab:active {
+      transform: scale(.96) translateY(1px)
+    }
+
+    .ai-spark {
+      font-size: .95rem;
+      line-height: 1;
+      animation: aiSpark 2.4s ease-in-out infinite
+    }
+
+    @keyframes aiSpark {
+
+      0%,
+      100% {
+        transform: rotate(0) scale(1)
+      }
+
+      50% {
+        transform: rotate(15deg) scale(1.15)
+      }
+    }
+
+    .ai-panel {
+      position: fixed;
+      right: 20px;
+      bottom: 84px;
+      z-index: 610;
+      width: min(390px, calc(100vw - 24px));
+      height: min(570px, calc(100dvh - 110px));
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, .95);
+      border-radius: 26px;
+      box-shadow: var(--clay-xl);
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px) scale(.96);
+      transform-origin: bottom right;
+      transition: opacity .3s cubic-bezier(.16, 1, .3, 1), transform .35s cubic-bezier(.16, 1, .3, 1), visibility .35s;
+      pointer-events: none;
+    }
+
+    .ai-panel.open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      pointer-events: auto
+    }
+
+    .ai-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .95rem 1rem;
+      background: linear-gradient(135deg, var(--soft-v), var(--soft-o));
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .ai-id {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      min-width: 0
+    }
+
+    .ai-av {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--violet), var(--orange));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: .85rem;
+      box-shadow: var(--clay-xs);
+      flex-shrink: 0;
+    }
+
+    .ai-title {
+      font-size: .82rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.2
+    }
+
+    .ai-status {
+      font-size: .64rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      margin-top: .15rem
+    }
+
+    .ai-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 3px rgba(0, 201, 167, .15);
+      animation: aiDotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes aiDotPulse {
+      50% {
+        box-shadow: 0 0 0 6px rgba(0, 201, 167, 0)
+      }
+    }
+
+    .ai-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .8);
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+      transition: all .2s;
+      flex-shrink: 0;
+    }
+
+    .ai-close:hover {
+      color: var(--dark);
+      background: var(--white);
+      transform: rotate(90deg)
+    }
+
+    .ai-msgs {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+      background: var(--cream);
+      scroll-behavior: smooth;
+    }
+
+    .ai-msg {
+      max-width: 86%;
+      padding: .68rem .9rem;
+      border-radius: 16px;
+      font-size: .78rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      animation: aiIn .3s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    @keyframes aiIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 5px;
+      color: var(--dark);
+      box-shadow: var(--clay-xs);
+    }
+
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--dark);
+      color: var(--white);
+      border-bottom-right-radius: 5px;
+      box-shadow: var(--clay-xs);
+    }
+
+    .ai-msg.error {
+      align-self: flex-start;
+      background: var(--soft-r);
+      border: 1px solid rgba(255, 60, 120, .25);
+      color: #8a1b42;
+    }
+
+    .ai-msg a {
+      color: var(--orange);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px
+    }
+
+    .ai-msg.user a {
+      color: var(--lemon)
+    }
+
+    .ai-typing {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      padding: .2rem 0
+    }
+
+    .ai-typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      animation: aiTyping 1.2s infinite ease-in-out
+    }
+
+    .ai-typing span:nth-child(2) {
+      animation-delay: .15s
+    }
+
+    .ai-typing span:nth-child(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes aiTyping {
+
+      0%,
+      60%,
+      100% {
+        transform: translateY(0);
+        opacity: .4
+      }
+
+      30% {
+        transform: translateY(-4px);
+        opacity: 1
+      }
+    }
+
+    .ai-chips {
+      display: flex;
+      gap: .4rem;
+      flex-wrap: wrap;
+      padding: .65rem 1rem .15rem;
+      background: var(--cream);
+      flex-shrink: 0;
+    }
+
+    .ai-chips.hide {
+      display: none
+    }
+
+    .ai-chip {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--dark);
+      font-family: var(--jak);
+      font-size: .68rem;
+      font-weight: 600;
+      padding: .4rem .7rem;
+      border-radius: 20px;
+      cursor: none;
+      transition: all .2s;
+      box-shadow: var(--clay-xs);
+    }
+
+    .ai-chip:hover {
+      border-color: rgba(107, 63, 255, .35);
+      color: var(--violet);
+      transform: translateY(-2px)
+    }
+
+    .ai-form {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+      padding: .7rem .85rem .55rem;
+      background: var(--cream);
+      flex-shrink: 0;
+    }
+
+    .ai-input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      border-radius: 24px;
+      padding: .68rem .95rem;
+      font-family: var(--jak);
+      font-size: .78rem;
+      color: var(--dark);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      cursor: text;
+    }
+
+    .ai-input::placeholder {
+      color: var(--muted)
+    }
+
+    .ai-input:focus {
+      border-color: rgba(107, 63, 255, .45);
+      box-shadow: 0 0 0 4px rgba(107, 63, 255, .1)
+    }
+
+    .ai-send {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--violet), var(--orange));
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+      box-shadow: var(--clay-sm);
+      transition: transform .2s, box-shadow .2s, opacity .2s;
+      flex-shrink: 0;
+    }
+
+    .ai-send:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--clay-md)
+    }
+
+    .ai-send:disabled {
+      opacity: .45
+    }
+
+    .ai-note {
+      padding: 0 1rem .65rem;
+      background: var(--cream);
+      font-size: .58rem;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: .02em;
+      flex-shrink: 0;
+    }
+
+    .ai-fab:focus-visible,
+    .ai-close:focus-visible,
+    .ai-chip:focus-visible,
+    .ai-send:focus-visible,
+    .ai-input:focus-visible {
+      outline: 2px solid var(--violet);
+      outline-offset: 2px
+    }
+
+    @media(max-width:480px) {
+      .ai-panel {
+        right: 10px;
+        left: 10px;
+        width: auto;
+        bottom: 76px;
+        height: min(72dvh, 540px);
+        border-radius: 22px
+      }
+
+      .ai-fab {
+        right: 14px;
+        bottom: 14px;
+        padding: .66rem .95rem;
+        font-size: .74rem
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .ai-fab,
+      .ai-panel,
+      .ai-msg,
+      .ai-chip,
+      .ai-send,
+      .ai-spark,
+      .ai-dot,
+      .ai-typing span {
+        animation: none !important;
+        transition: none !important
+      }
+
+      .ai-msgs {
+        scroll-behavior: auto
+      }
+    }
   </style>
 </head>
 
@@ -3183,6 +3607,38 @@
     </div>
   </footer>
 
+  <!-- ══════════ AI ASSISTANT ══════════ -->
+  <button class="ai-fab" id="aiFab" type="button" aria-label="Open AI assistant" aria-expanded="false"
+    aria-controls="aiPanel">
+    <span class="ai-spark" aria-hidden="true">✦</span><span>Ask AI</span>
+  </button>
+
+  <div class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiTitle" aria-hidden="true">
+    <div class="ai-head">
+      <div class="ai-id">
+        <div class="ai-av" aria-hidden="true">AI</div>
+        <div>
+          <div class="ai-title" id="aiTitle">Ask Calvince's AI</div>
+          <div class="ai-status"><span class="ai-dot" aria-hidden="true"></span>Powered by Gemini</div>
+        </div>
+      </div>
+      <button class="ai-close" id="aiClose" type="button" aria-label="Close AI assistant">×</button>
+    </div>
+    <div class="ai-msgs" id="aiMsgs" role="log" aria-live="polite" aria-label="Chat messages"></div>
+    <div class="ai-chips" id="aiChips">
+      <button type="button" class="ai-chip">What projects has Calvince built?</button>
+      <button type="button" class="ai-chip">What's his tech stack?</button>
+      <button type="button" class="ai-chip">Is he available for hire?</button>
+      <button type="button" class="ai-chip">How can I contact him?</button>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input class="ai-input" id="aiInput" type="text" maxlength="500" placeholder="Ask about projects, skills, hiring…"
+        autocomplete="off" aria-label="Message">
+      <button class="ai-send" id="aiSend" type="submit" aria-label="Send message">↑</button>
+    </form>
+    <div class="ai-note">AI can make mistakes — verify important details.</div>
+  </div>
+
   <script>
     /* ══════════════════════
        TYPING ANIMATION
@@ -3239,7 +3695,7 @@
         cur.style.transform = `translate(${mx - 5}px,${my - 5}px)`;
       });
       (function aR() { rx += (mx - rx) * .1; ry += (my - ry) * .1; ring.style.transform = `translate(${rx - 16}px,${ry - 16}px)`; requestAnimationFrame(aR); })();
-      document.querySelectorAll('a,button,.sk,.pc,.ec,.tc,.bc,.hchip,.achip,.about-card,.av-clay,.asc,.as').forEach(el => {
+      document.querySelectorAll('a,button,.sk,.pc,.ec,.tc,.bc,.hchip,.achip,.about-card,.av-clay,.asc,.as,.ai-fab,.ai-close,.ai-chip,.ai-send,.ai-msg a').forEach(el => {
         el.addEventListener('mouseenter', () => { cur.classList.add('big'); ring.classList.add('big') });
         el.addEventListener('mouseleave', () => { cur.classList.remove('big'); ring.classList.remove('big') });
       });
@@ -3305,6 +3761,211 @@
         c.addEventListener('animationend', () => c.style.animation = '', { once: true });
       });
     });
+  </script>
+
+  <script>
+    /* ══════════════════════
+       AI ASSISTANT CHAT
+    ══════════════════════ */
+    (() => {
+      const fab = document.getElementById('aiFab');
+      const panel = document.getElementById('aiPanel');
+      const closeBtn = document.getElementById('aiClose');
+      const msgsEl = document.getElementById('aiMsgs');
+      const chipsEl = document.getElementById('aiChips');
+      const form = document.getElementById('aiForm');
+      const input = document.getElementById('aiInput');
+      const sendBtn = document.getElementById('aiSend');
+      if (!fab || !panel || !closeBtn || !msgsEl || !chipsEl || !form || !input || !sendBtn) return;
+
+      const ENDPOINT = '/api/chat';
+      const STORAGE_KEY = 'calvince_ai_chat_v1';
+      const WELCOME = "Hi 👋 I'm Calvince's AI assistant. Ask me about his projects, skills, experience, or how to get in touch.";
+      const MAX_HISTORY = 20;
+      const MAX_REQUEST_MESSAGES = 12;
+      let history = [];
+      let busy = false;
+
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(saved)) {
+          history = saved
+            .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+            .slice(-MAX_HISTORY);
+        }
+      } catch {
+        history = [];
+      }
+
+      function saveHistory() {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-MAX_HISTORY)));
+        } catch {
+          /* storage unavailable */
+        }
+      }
+
+      function linkify(text) {
+        const frag = document.createDocumentFragment();
+        const re = /(https?:\/\/[^\s<>"')]+|[^\s@<>()]+@[^\s@<>()]+\.[a-zA-Z]{2,})/g;
+        let last = 0;
+        let match;
+        while ((match = re.exec(text)) !== null) {
+          if (match.index > last) frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+          const raw = match[0].replace(/[.,;:!?]+$/, '');
+          const trailing = match[0].slice(raw.length);
+          const a = document.createElement('a');
+          if (/^https?:\/\//i.test(raw)) {
+            a.href = raw;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          } else {
+            a.href = 'mailto:' + raw;
+          }
+          a.textContent = raw;
+          frag.appendChild(a);
+          if (trailing) frag.appendChild(document.createTextNode(trailing));
+          last = match.index + match[0].length;
+        }
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        return frag;
+      }
+
+      function addMessage(role, text, isError = false) {
+        const div = document.createElement('div');
+        div.className = 'ai-msg ' + (isError ? 'error' : role === 'user' ? 'user' : 'bot');
+        if (role === 'assistant' || isError) {
+          div.appendChild(linkify(text));
+        } else {
+          div.textContent = text;
+        }
+        msgsEl.appendChild(div);
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+        return div;
+      }
+
+      function renderSaved() {
+        msgsEl.replaceChildren();
+        if (!history.length) {
+          addMessage('assistant', WELCOME);
+          chipsEl.classList.remove('hide');
+          return;
+        }
+        history.forEach(m => addMessage(m.role, m.content));
+        chipsEl.classList.toggle('hide', history.some(m => m.role === 'user'));
+      }
+
+      function showTyping() {
+        const div = document.createElement('div');
+        div.className = 'ai-msg bot';
+        div.id = 'aiTyping';
+        div.setAttribute('aria-label', 'AI is typing');
+        const dots = document.createElement('span');
+        dots.className = 'ai-typing';
+        for (let i = 0; i < 3; i++) dots.appendChild(document.createElement('span'));
+        div.appendChild(dots);
+        msgsEl.appendChild(div);
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+      }
+
+      function hideTyping() {
+        const typing = document.getElementById('aiTyping');
+        if (typing) typing.remove();
+      }
+
+      function setOpen(open) {
+        panel.classList.toggle('open', open);
+        panel.setAttribute('aria-hidden', String(!open));
+        fab.setAttribute('aria-expanded', String(open));
+        if (open) setTimeout(() => input.focus(), 180);
+      }
+
+      fab.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+      closeBtn.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && panel.classList.contains('open')) setOpen(false);
+      });
+
+      async function send(rawText) {
+        const content = rawText.trim().slice(0, 500);
+        if (!content || busy) return;
+
+        busy = true;
+        sendBtn.disabled = true;
+        chipsEl.classList.add('hide');
+        input.value = '';
+
+        addMessage('user', content);
+        const userEntry = { role: 'user', content };
+        history.push(userEntry);
+        saveHistory();
+
+        showTyping();
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 30000);
+        let failed = false;
+
+        try {
+          const res = await fetch(ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: history.slice(-MAX_REQUEST_MESSAGES) }),
+            signal: controller.signal
+          });
+          let data = null;
+          try {
+            data = await res.json();
+          } catch {
+            data = null;
+          }
+          hideTyping();
+
+          if (!res.ok || !data || typeof data.reply !== 'string' || !data.reply.trim()) {
+            failed = true;
+            const message = (data && typeof data.error === 'string' && data.error)
+              ? data.error
+              : "Sorry, I couldn't reach the AI assistant right now. Please try again or email calvinceomondi913@gmail.com.";
+            addMessage('assistant', message, true);
+          } else {
+            const reply = data.reply.trim();
+            addMessage('assistant', reply);
+            history.push({ role: 'assistant', content: reply });
+            saveHistory();
+          }
+        } catch (err) {
+          failed = true;
+          hideTyping();
+          const aborted = err && err.name === 'AbortError';
+          addMessage('assistant', aborted
+            ? 'That took too long. Please try again, or email calvinceomondi913@gmail.com.'
+            : "Sorry, I couldn't connect right now. Please check your connection or email calvinceomondi913@gmail.com.", true);
+        } finally {
+          clearTimeout(timer);
+          if (failed) {
+            const idx = history.lastIndexOf(userEntry);
+            if (idx !== -1) history.splice(idx, 1);
+            saveHistory();
+          }
+          busy = false;
+          sendBtn.disabled = false;
+          input.focus();
+          msgsEl.scrollTop = msgsEl.scrollHeight;
+        }
+      }
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        send(input.value);
+      });
+
+      chipsEl.addEventListener('click', e => {
+        const chip = e.target.closest('.ai-chip');
+        if (!chip || busy) return;
+        send(chip.textContent || '');
+      });
+
+      renderSaved();
+    })();
   </script>
 </body>
 
