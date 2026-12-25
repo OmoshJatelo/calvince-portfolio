@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#FAFAF7" id="themeColorMeta">
   <meta name="description"
     content="Calvince Okoth Omondi is a Computer Scientist and Full-Stack Software Engineer based in Nairobi, Kenya. Expert in React, Spring Boot, Web3, and Mobile Development.">
   <meta name="keywords"
@@ -51,6 +52,15 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&display=swap"
     rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        if (localStorage.getItem('calvince-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) { /* storage unavailable */ }
+    })();
+  </script>
   <style>
     *,
     *::before,
@@ -66,6 +76,7 @@
     }
 
     :root {
+      color-scheme: light;
       --white: #FFFFFF;
       --cream: #FAFAF7;
       --cream2: #F4F0E8;
@@ -282,6 +293,62 @@
 
     .nav-cta:hover::before {
       transform: translateX(0)
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      flex-shrink: 0
+    }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+      flex-shrink: 0;
+      box-shadow: var(--clay-xs);
+      transition: all .25s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      border-color: var(--dark);
+      box-shadow: var(--clay-sm)
+    }
+
+    .theme-toggle:active {
+      transform: scale(.94)
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      display: block
+    }
+
+    .theme-toggle .icon-moon {
+      display: none
+    }
+
+    html[data-theme="dark"] .theme-toggle .icon-sun {
+      display: none
+    }
+
+    html[data-theme="dark"] .theme-toggle .icon-moon {
+      display: block
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--violet);
+      outline-offset: 2px
     }
 
     /* ══════════════════════
@@ -2789,6 +2856,163 @@
         scroll-behavior: auto
       }
     }
+
+    /* ══════════════════════
+   DARK THEME
+══════════════════════ */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --white: #161618;
+      --cream: #0C0C0E;
+      --cream2: #121214;
+      --dark: #F4F1EA;
+      --border: #2A2A2E;
+      --muted: #A3A39C;
+      --violet: #9B7BFF;
+      --soft-o: rgba(255, 92, 26, 0.16);
+      --soft-v: rgba(107, 63, 255, 0.18);
+      --soft-t: rgba(0, 201, 167, 0.14);
+      --soft-r: rgba(255, 60, 120, 0.16);
+      --clay-xs: 0 2px 0 rgba(0, 0, 0, .3), 0 4px 10px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 -1px 0 rgba(0, 0, 0, .35);
+      --clay-sm: 0 3px 0 rgba(0, 0, 0, .32), 0 6px 18px rgba(0, 0, 0, .4), 0 14px 32px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -2px 0 rgba(0, 0, 0, .35);
+      --clay-md: 0 5px 0 rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .45), 0 26px 52px rgba(0, 0, 0, .3), inset 0 2px 0 rgba(255, 255, 255, .08), inset 0 -3px 0 rgba(0, 0, 0, .4);
+      --clay-lg: 0 7px 0 rgba(0, 0, 0, .38), 0 16px 40px rgba(0, 0, 0, .5), 0 40px 80px rgba(0, 0, 0, .35), inset 0 2px 0 rgba(255, 255, 255, .09), inset 0 -4px 0 rgba(0, 0, 0, .42);
+      --clay-xl: 0 10px 0 rgba(0, 0, 0, .4), 0 24px 56px rgba(0, 0, 0, .55), 0 56px 100px rgba(0, 0, 0, .4), inset 0 3px 0 rgba(255, 255, 255, .1), inset 0 -5px 0 rgba(0, 0, 0, .45);
+      --clay-hover: 0 14px 0 rgba(0, 0, 0, .42), 0 28px 64px rgba(0, 0, 0, .6), 0 64px 120px rgba(0, 0, 0, .45), inset 0 3px 0 rgba(255, 255, 255, .11), inset 0 -6px 0 rgba(0, 0, 0, .48);
+      --clay-press: 0 1px 0 rgba(0, 0, 0, .3), 0 3px 8px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .05), inset 0 -1px 0 rgba(0, 0, 0, .3);
+    }
+
+    html[data-theme="dark"] .nav {
+      background: rgba(18, 18, 20, .9);
+      border-color: rgba(255, 255, 255, .08)
+    }
+
+    html[data-theme="dark"] .cursor,
+    html[data-theme="dark"] .cursor-ring {
+      mix-blend-mode: normal
+    }
+
+    html[data-theme="dark"] .cursor-ring {
+      border-color: rgba(255, 92, 26, .45)
+    }
+
+    html[data-theme="dark"] .about-card,
+    html[data-theme="dark"] .av-clay,
+    html[data-theme="dark"] .tc,
+    html[data-theme="dark"] .ai-panel {
+      border-color: rgba(255, 255, 255, .08)
+    }
+
+    html[data-theme="dark"] .hchip,
+    html[data-theme="dark"] .achip,
+    html[data-theme="dark"] .pc-cat {
+      border-color: rgba(255, 255, 255, .1)
+    }
+
+    html[data-theme="dark"] .as,
+    html[data-theme="dark"] .asc,
+    html[data-theme="dark"] .about-badge,
+    html[data-theme="dark"] .av-title {
+      background: rgba(255, 255, 255, .06);
+      border-color: rgba(255, 255, 255, .08)
+    }
+
+    html[data-theme="dark"] .av-circle,
+    html[data-theme="dark"] .about-av,
+    html[data-theme="dark"] .tc-av,
+    html[data-theme="dark"] .sk-icon-wrap,
+    html[data-theme="dark"] .ec-icon {
+      border-color: rgba(255, 255, 255, .14)
+    }
+
+    html[data-theme="dark"] .av-circle,
+    html[data-theme="dark"] .about-av,
+    html[data-theme="dark"] .tc-av,
+    html[data-theme="dark"] .cta-h,
+    html[data-theme="dark"] .cb,
+    html[data-theme="dark"] .ai-fab,
+    html[data-theme="dark"] .ai-av,
+    html[data-theme="dark"] .ai-send,
+    html[data-theme="dark"] .foot-logo,
+    html[data-theme="dark"] .foot-links a:hover {
+      color: #FFFFFF
+    }
+
+    html[data-theme="dark"] .cb.prim {
+      color: var(--orange)
+    }
+
+    html[data-theme="dark"] .ai-fab {
+      border-color: rgba(255, 255, 255, .18)
+    }
+
+    html[data-theme="dark"] .pc {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05)
+    }
+
+    html[data-theme="dark"] .sk::before {
+      background: linear-gradient(135deg, rgba(255, 255, 255, .06) 0%, transparent 55%)
+    }
+
+    html[data-theme="dark"] footer,
+    html[data-theme="dark"] .ticker {
+      background: #08080A
+    }
+
+    html[data-theme="dark"] footer {
+      border-top-color: #1A1A1D
+    }
+
+    html[data-theme="dark"] .avail,
+    html[data-theme="dark"] .ec-pill,
+    html[data-theme="dark"] .ach-g,
+    html[data-theme="dark"] .pct-t {
+      color: #6FE7C8
+    }
+
+    html[data-theme="dark"] .ai-close {
+      background: rgba(255, 255, 255, .06);
+      border-color: rgba(255, 255, 255, .1)
+    }
+
+    html[data-theme="dark"] .ai-close:hover {
+      background: rgba(255, 255, 255, .1)
+    }
+
+    html[data-theme="dark"] .ai-msg.user {
+      background: #2B2B30;
+      color: #F4F1EA
+    }
+
+    html[data-theme="dark"] .ai-msg.user a {
+      color: var(--lemon)
+    }
+
+    html[data-theme="dark"] .ai-msg.error {
+      background: rgba(255, 60, 120, .14);
+      border-color: rgba(255, 60, 120, .3);
+      color: #FF9AB8
+    }
+
+    html[data-theme="dark"] .ai-chip:hover {
+      border-color: rgba(107, 63, 255, .5);
+      color: var(--violet)
+    }
+
+    html.theme-transition *,
+    html.theme-transition *::before,
+    html.theme-transition *::after {
+      transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease !important
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      html.theme-transition *,
+      html.theme-transition *::before,
+      html.theme-transition *::after {
+        transition: none !important
+      }
+    }
   </style>
 </head>
 
@@ -2808,8 +3032,22 @@
       <li><a href="#testimonials">Reviews</a></li>
       <li><a href="#blog">Blog</a></li>
     </ul>
-    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><span>Hire
-        Me →</span></button>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode"
+        aria-pressed="false" title="Switch to dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+      </button>
+      <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><span>Hire
+          Me →</span></button>
+    </div>
   </nav>
 
   <main>
@@ -3743,7 +3981,7 @@
     /* ══════════════════════
        BUTTON PRESS PHYSICS
     ══════════════════════ */
-    document.querySelectorAll('.btn-primary,.btn-ghost,.nav-cta,.pc-link,.cb,.asc,.stk').forEach(b => {
+    document.querySelectorAll('.btn-primary,.btn-ghost,.nav-cta,.pc-link,.cb,.asc,.stk,.theme-toggle').forEach(b => {
       b.addEventListener('mousedown', () => b.style.transform = 'scale(0.96) translateY(2px)');
       b.addEventListener('mouseup', () => b.style.transform = '');
       b.addEventListener('mouseleave', () => b.style.transform = '');
@@ -3965,6 +4203,52 @@
       });
 
       renderSaved();
+    })();
+  </script>
+
+  <script>
+    /* ══════════════════════
+       THEME TOGGLE
+    ══════════════════════ */
+    (() => {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const meta = document.getElementById('themeColorMeta');
+      if (!btn) return;
+
+      const STORAGE_KEY = 'calvince-theme';
+      const isDark = () => root.getAttribute('data-theme') === 'dark';
+
+      function syncToggle() {
+        const dark = isDark();
+        const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('aria-pressed', String(dark));
+        btn.title = label;
+        if (meta) meta.setAttribute('content', dark ? '#0C0C0E' : '#FAFAF7');
+      }
+
+      btn.addEventListener('click', () => {
+        const dark = !isDark();
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduceMotion) {
+          root.classList.add('theme-transition');
+          setTimeout(() => root.classList.remove('theme-transition'), 350);
+        }
+        if (dark) {
+          root.setAttribute('data-theme', 'dark');
+        } else {
+          root.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, dark ? 'dark' : 'light');
+        } catch {
+          /* storage unavailable */
+        }
+        syncToggle();
+      });
+
+      syncToggle();
     })();
   </script>
 </body>
