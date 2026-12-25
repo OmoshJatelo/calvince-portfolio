@@ -118,8 +118,11 @@ export default async function handler(req) {
     return jsonResponse({ error: 'Please include a valid user message.' }, 400);
   }
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const configuredModel = (process.env.GEMINI_MODEL || '').trim();
+  const model = (!configuredModel || configuredModel === 'gemini-2.5-flash')
+    ? 'gemini-3.5-flash-lite'
+    : configuredModel;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
   const payload = {
     systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
@@ -128,8 +131,6 @@ export default async function handler(req) {
       parts: [{ text: m.content }]
     })),
     generationConfig: {
-      temperature: 0.5,
-      topP: 0.9,
       maxOutputTokens: 512
     }
   };
@@ -138,7 +139,10 @@ export default async function handler(req) {
   try {
     upstream = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
       body: JSON.stringify(payload)
     });
   } catch (err) {
